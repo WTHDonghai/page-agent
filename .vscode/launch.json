@@ -1,0 +1,46 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "🌐 Debug Website (Chrome)",
+            "type": "chrome",
+            "request": "launch",
+            "url": "http://localhost:5173",
+            "webRoot": "${workspaceFolder}/packages/website/src",
+            "sourceMapPathOverrides": {
+                "/@fs/*": "/*",
+                "/src/*": "${workspaceFolder}/packages/website/src/*"
+            },
+            "preLaunchTask": null,
+            "presentation": {
+                "group": "01_website",
+                "order": 1
+            }
+        },
+        {
+            "name": "🔖 Debug Demo Bookmarklet (Chrome)",
+            "type": "chrome",
+            "request": "attach",
+            "port": 9222,
+            "urlFilter": "*",
+            "webRoot": "${workspaceFolder}",
+            "sourceMapPathOverrides": {
+                "/@fs/*": "/*"
+            },
+            "presentation": {
+                "group": "02_demo",
+                "order": 1
+            }
+        }
+    ],
+    "compounds": [
+        {
+            "name": "🚀 Start Website + Debug",
+            "configurations": ["🌐 Debug Website (Chrome)"],
+            "presentation": {
+                "group": "00_compound",
+                "order": 1
+            }
+        }
+    ]
+}
